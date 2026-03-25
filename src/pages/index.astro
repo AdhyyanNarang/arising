@@ -1,0 +1,137 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+// Post data — in production, pull from content collections via getCollection('posts')
+// For now, hardcoded to match your Reading Supply content
+const categories = [
+  {
+    name: 'Meditation',
+    posts: [
+      { title: 'Nonduality: You Have Already Won', date: 'April 2024', slug: 'nonduality', hasViz: true },
+    ],
+  },
+  {
+    name: 'Philosophy',
+    posts: [
+      { title: 'You\'re Not Broken — You\'re in a Loop', date: '2025', slug: 'loops', hasViz: true },
+    ],
+  },
+  {
+    name: 'Life',
+    posts: [
+      { title: 'How to Accomplish Any Goal', date: 'August 2022', slug: 'accomplish-any-goal', hasViz: true },
+    ],
+  },
+];
+---
+
+<BaseLayout title="Arising" description="Meditation, philosophy, machine learning">
+  <div style="position: relative; z-index: 2;">
+    <!-- Hero -->
+    <header style="min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative; padding: 0 24px;">
+      <!-- Ensō -->
+      <div class="enso-container" style="position: absolute;">
+        <svg width="260" height="260" viewBox="0 0 200 200" style="overflow: visible;">
+          <circle
+            cx="100" cy="100" r="80"
+            fill="none" stroke="var(--gold)" stroke-width="1.8"
+            stroke-linecap="round" stroke-dasharray="470 35"
+            opacity="0.35"
+            style="animation: enso-draw 2.5s ease forwards;"
+          />
+        </svg>
+      </div>
+
+      <div style="position: relative; text-align: center;">
+        <h1 style="font-size: 42px; font-weight: 400; letter-spacing: 8px; margin: 0 0 16px; animation: fadeUp 1.2s ease 0.3s both; opacity: 0;">
+          Arising
+        </h1>
+        <p style="font-size: 13px; color: var(--text-faint); letter-spacing: 3px; margin: 0 0 14px; animation: fadeUp 1s ease 0.8s both; opacity: 0;">
+          meditation · philosophy · machine learning
+        </p>
+        <p style="font-size: 12px; color: var(--text-dim); letter-spacing: 1.5px; margin: 0; animation: fadeUp 1s ease 1.1s both; opacity: 0;">
+          by Adhyyan
+        </p>
+      </div>
+
+      <!-- Scroll indicator -->
+      <div style="position: absolute; bottom: 48px; animation: gentle-bob 3s ease-in-out infinite; opacity: 0.4;">
+        <div style="width: 1px; height: 40px; background: linear-gradient(transparent, var(--gold-dim), transparent); margin: 0 auto;"></div>
+      </div>
+    </header>
+
+    <!-- Content -->
+    <main style="max-width: 580px; margin: 0 auto; padding: 40px 24px 120px;">
+      <p style="font-size: 15px; line-height: 1.9; color: var(--text-dim); margin-bottom: 80px; max-width: 460px; animation: fadeUp 0.8s ease 0.2s both; opacity: 0;">
+        Notes on suffering, balance, consciousness, and the systems we build —
+        both inside ourselves and in the world.
+      </p>
+
+      <div style="width: 40px; height: 1px; background: var(--gold); opacity: 0.2; margin-bottom: 72px;"></div>
+
+      {categories.map((cat, ci) => (
+        <section style={`margin-bottom: 72px; animation: fadeUp 0.8s ease ${0.3 + ci * 0.2}s both; opacity: 0;`}>
+          <h2 class="label" style="margin-bottom: 24px; color: var(--gold); opacity: 0.7;">
+            {cat.name}
+          </h2>
+          <div>
+            {cat.posts.map((post) => (
+              <a href={`/posts/${post.slug}`}
+                 style="display: flex; align-items: baseline; justify-content: space-between; padding: 18px 0; border-bottom: 1px solid var(--border); text-decoration: none; color: inherit; transition: all 0.3s ease;">
+                <div style="display: flex; align-items: baseline; gap: 14px; min-width: 0;">
+                  {post.number && (
+                    <span style="font-size: 11px; color: var(--text-faint); font-family: var(--font-mono); flex-shrink: 0; width: 18px; text-align: right;">
+                      {post.number}.
+                    </span>
+                  )}
+                  <span class="post-title" style="font-size: 16px; color: var(--text); letter-spacing: 0.2px; transition: color 0.3s ease;">
+                    {post.title}
+                  </span>
+                  {post.hasViz && (
+                    <span style="font-size: 9px; color: var(--gold); border: 1px solid var(--gold-border); border-radius: 3px; padding: 2px 6px; letter-spacing: 1.5px; text-transform: uppercase; flex-shrink: 0; opacity: 0.7;">
+                      interactive
+                    </span>
+                  )}
+                </div>
+                <span style="font-size: 12px; color: var(--text-faint); flex-shrink: 0; margin-left: 20px; font-family: var(--font-mono);">
+                  {post.date}
+                </span>
+              </a>
+            ))}
+          </div>
+        </section>
+      ))}
+
+      <!-- Footer -->
+      <footer style="margin-top: 100px; padding-top: 40px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center;">
+        <span style="font-size: 11px; color: var(--text-faint); letter-spacing: 2px;">
+          2020 — present
+        </span>
+        <div style="display: flex; gap: 20px;">
+          <a href="https://scholar.google.com" target="_blank" rel="noopener"
+             style="font-size: 11px; color: var(--text-faint); letter-spacing: 1.5px; text-transform: uppercase;">
+            Scholar
+          </a>
+          <a href="https://github.com" target="_blank" rel="noopener"
+             style="font-size: 11px; color: var(--text-faint); letter-spacing: 1.5px; text-transform: uppercase;">
+            GitHub
+          </a>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <style>
+    @keyframes enso-draw {
+      from { stroke-dashoffset: 505; opacity: 0; }
+      to { stroke-dashoffset: 0; opacity: 0.35; }
+    }
+    @keyframes gentle-bob {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(8px); }
+    }
+    a:hover .post-title {
+      color: var(--gold) !important;
+    }
+  </style>
+</BaseLayout>
