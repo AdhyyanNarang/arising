@@ -1,8 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 
-// Post data — in production, pull from content collections via getCollection('posts')
-// For now, hardcoded to match your Reading Supply content
+const base = import.meta.env.BASE_URL;
 const categories = [
   {
     name: 'Nonduality',
@@ -76,7 +75,7 @@ const categories = [
           </h2>
           <div>
             {cat.posts.map((post) => (
-              <a href={`/posts/${post.slug}`}
+              <a href={`${base}/posts/${post.slug}`}
                  style="display: flex; align-items: baseline; justify-content: space-between; padding: 18px 0; border-bottom: 1px solid var(--border); text-decoration: none; color: inherit; transition: all 0.3s ease;">
                 <div style="display: flex; align-items: baseline; gap: 14px; min-width: 0;">
                   {post.number && (
